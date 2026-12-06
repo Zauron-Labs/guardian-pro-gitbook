@@ -222,7 +222,7 @@ Raises `ConfigurationError` if the URL or key is missing or malformed.
 
 ### Images
 
-**`upload_images(*, preprocessed_dir=None, archive=None, file=None, anonymize=False, wait=False, wait_timeout=7200, poll_interval=5)`** returns an `IngestJob`.
+**`upload_images(*, preprocessed_dir=None, archive=None, file=None, anonymize=True, wait=False, wait_timeout=7200, poll_interval=5)`** returns an `IngestJob`.
 
 Give exactly one source:
 
@@ -230,7 +230,7 @@ Give exactly one source:
 - `archive`: a `.tar`, `.tar.gz` or `.zip` **on the server**.
 - `file`: a local archive, streamed from disk in 1 MiB chunks.
 
-`anonymize=True` de-identifies the DICOM files. With `wait=True` the call returns when the job completes, and raises `IngestFailedError` if it fails.
+`anonymize=True` (the default) de-identifies the DICOM files during ingest; API keys cannot turn it off (the server returns HTTP 403 for `anonymize=False`). With `wait=True` the call returns when the job completes, and raises `IngestFailedError` if it fails.
 
 Other image methods:
 
